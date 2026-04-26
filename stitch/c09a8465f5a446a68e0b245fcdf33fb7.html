@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAYAÇ - Yükleniyor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#410002",
+                    "surface-container-lowest": "#060e20",
+                    "surface-container": "#171f33",
+                    "error-container": "#93000a",
+                    "on-primary": "#002a78",
+                    "surface-container-low": "#131b2e",
+                    "inverse-primary": "#0053db",
+                    "inverse-on-surface": "#283044",
+                    "tertiary": "#ffb596",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "surface-dim": "#0b1326",
+                    "primary-container": "#2563eb",
+                    "secondary": "#ffb4ab",
+                    "tertiary-fixed": "#ffdbcd",
+                    "error": "#ffb4ab",
+                    "outline": "#8d90a0",
+                    "background": "#0b1326",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-fixed": "#ffdad6",
+                    "on-secondary-container": "#ffc8c1",
+                    "surface-bright": "#31394d",
+                    "on-primary-container": "#eeefff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "surface-variant": "#2d3449",
+                    "surface-container-high": "#222a3d",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "secondary-fixed-dim": "#ffb4ab",
+                    "primary": "#b4c5ff",
+                    "on-error": "#690005",
+                    "on-secondary-fixed-variant": "#93000b",
+                    "on-background": "#dae2fd",
+                    "inverse-surface": "#dae2fd",
+                    "on-tertiary-container": "#ffede6",
+                    "surface-container-highest": "#2d3449",
+                    "on-tertiary": "#581e00",
+                    "surface-tint": "#b4c5ff",
+                    "outline-variant": "#434655",
+                    "on-secondary": "#690005",
+                    "on-surface-variant": "#c3c6d7",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-surface": "#dae2fd",
+                    "tertiary-container": "#bc4800",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "surface": "#0b1326",
+                    "secondary-container": "#bb0112",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "display": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            },
+            "fontSize": {}
+    },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body h-screen w-screen overflow-hidden flex flex-col items-center justify-center selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex flex-col items-center justify-center space-y-12 w-full max-w-md px-6 relative z-10">
+<div class="relative flex items-center justify-center">
+<div class="absolute inset-0 bg-primary-container/20 rounded-full blur-[60px] h-32 w-32 animate-pulse"></div>
+<svg class="animate-spin h-20 w-20 text-primary drop-shadow-[0_0_15px_rgba(37,99,235,0.5)] relative z-10" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+</div>
+<div class="flex flex-col items-center space-y-3">
+<h1 class="text-[1.75rem] font-semibold text-on-surface tracking-tight">Yükleniyor</h1>
+<p class="text-[1rem] text-on-surface-variant/70 leading-[1.6] text-center max-w-[280px]">Verileriniz eşitleniyor. Lütfen bekleyin.</p>
+</div>
+</div>
+<div class="absolute bottom-12 w-full flex justify-center">
+<div class="text-xl font-black text-on-surface tracking-tighter opacity-30">SAYAÇ</div>
+</div>
+</body></html>

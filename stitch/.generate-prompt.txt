@@ -1,0 +1,238 @@
+# smoke-sayac-26042140 — Ürün Gereksinimleri Dokümanı (PRD)
+
+## 1. Genel Bakış
+
+**smoke-sayac-26042140**, React 18 + Vite + TypeScript ile geliştirilen, basit bir sayaç uygulamasıdır. Kullanıcı sayıyı artırabilir, azaltabilir ve sıfırlayabilir. Sayaç değeri tarayıcıda localStorage üzerinde kalıcı olarak saklanır. Uygulama Türkçe arayüzlü, responsive ve erişilebilir olarak tasarlanmıştır. Projenin birincil amacı geliştirme sisteminin end-to-end smoke testini gerçekleştirmektir; bu nedenle sade, hızlı ve güvenilir bir implementasyon hedeflenmiştir.
+
+**Hedef kitle:** Sistem smoke testini çalıştıran geliştirici ve QA ekibi. Türkçe konuşan kullanıcılar için arayüz sunulmaktadır.
+
+---
+
+## 2. Hedefler
+
+- Kullanıcı sayaç değerini "Arttır" butonuyla +1 artırabilmelidir.
+- Kullanıcı sayaç değerini "Azalt" butonuyla -1 azaltabilmelidir.
+- Kullanıcı sayaç değerini "Sıfırla" butonuyla 0'a getirebilmelidir.
+- Sayaç değeri sayfa yeniden yüklendiğinde korunmalıdır (localStorage).
+- Uygulama 2 saniyeden kısa sürede ilk yüklemeyi tamamlamalıdır.
+- Tüm interactive elementler klavye ile erişilebilir olmalıdır (WCAG 2.1 AA).
+- Mobil cihazlarda (320px+) ve masaüstünde (1920px+) düzgün görüntülenmelidir.
+- Uygulama tek bir SPA sayfasında tamamlanmalıdır.
+
+---
+
+## 3. Tech Stack Detayı
+
+| Katman       | Seçim                          |
+|--------------|-------------------------------|
+| Framework    | React 18.x                    |
+| Build        | Vite 5.x                      |
+| Dil          | TypeScript 5.x (strict mode) |
+| Styling      | CSS Modules                   |
+| State        | React useState + useEffect    |
+| Storage      | localStorage (native API)     |
+| Routing      | Yok (tek sayfa)               |
+| Icons        | Lucide React                  |
+| Testing      | Vitest + React Testing Library|
+
+---
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Sayaç Arttırma
+- Kullanıcı "Arttır" butonuna tıkladığında sayaç değeri 1 artar.
+- Güncellenmiş değer anlık olarak ekranda ve localStorage'ta saklanır.
+- Negatif sayılar desteklenir (alt sınır yok).
+- Üst sınır: 999999999 (9 hane). Bu değere ulaşılırsa hata mesajı gösterilmez; değer sabit kalır.
+- Buton etiketi Türkçe: **"Arttır"**.
+- Artırma sonrası kullanıcıya görsel bir feedback verilir (buton press animasyonu).
+
+### 4.2 Sayaç Azaltma
+- Kullanıcı "Azalt" butonuna tıkladığında sayaç değeri 1 azalır.
+- Güncellenmiş değer anlık olarak ekranda ve localStorage'ta saklanır.
+- Negatif değerlere izin verilir; alt sınır yok.
+- Buton etiketi Türkçe: **"Azalt"**.
+- Azaltma sonrası görsel feedback verilir.
+
+### 4.3 Sayaç Sıfırlama
+- Kullanıcı "Sıfırla" butonuna tıkladığında sayaç değeri 0 olur.
+- localStorage'taki değer de 0 olarak güncellenir.
+- Onay gerektirmez; tek tıkla sıfırlar.
+- Buton etiketi Türkçe: **"Sıfırla"**.
+- Sıfırlama sonrası görsel feedback verilir.
+
+### 4.4 Değer Görüntüleme
+- Sayaç değeri ekranın merkezinde büyük fontla gösterilir.
+- Değer değiştiğinde hafif bir ölçek animasyonu uygulanır.
+- localStorage okunamadığında (ör. gizli mod) varsayılan değer 0'dır.
+- localStorage yazılamadığında hata yakalanır ve kullanıcıya mesaj gösterilir: **"Değer kaydedilemedi"**.
+
+### 4.5 localStorage Entegrasyonu
+- Saklanan key: `"smoke_sayac_deger"`.
+- İlk yüklemede localStorage'dan değer okunur; yoksa 0 atanır.
+- Her değişiklik anında localStorage'a yazılır.
+- JSON.stringify/parse kullanılmaz; doğrudan String/number dönüşümü yapılır.
+
+---
+
+## 5. Veri Modeli
+
+### Counter Entity
+```
+alan:   deger
+tip:    number
+aciklama: Sayaç sayısal değeri (tamsayı, negatif destekli)
+default: 0
+storage: localStorage key "smoke_sayac_deger"
+```
+
+### State Machine
+```
+idle    → sayac degeri gosteriliyor
+loading → ilk yukleme sirasinda (localStorage okunuyor)
+error   → localStorage yazilamadiğinde
+```
+
+---
+
+## 6. UI/UX Gereksinimleri
+
+### 6.1 Design System
+
+**Aesthetic:** Minimal, temiz, odaklanmış. Az sayıda renk, bol beyaz alan, net tipografi.
+
+**Renk Paleti:**
+
+| Rol        | Hex       | Kullanım                        |
+|------------|-----------|---------------------------------|
+| Primary    | #2563EB   | Arttır butonu, vurgular         |
+| Secondary  | #DC2626   | Azalt butonu                    |
+| Background | #F8FAFC   | Sayfa arka planı                |
+| Surface    | #FFFFFF   | Kart yüzeyi                    |
+| Text       | #0F172A   | Ana metin                       |
+| TextMuted  | #64748B   | Yardımcı metin                  |
+| Border     | #E2E8F0   | Kart kenarlığı                  |
+| Success    | #16A34A   | Sıfırlama başarılı              |
+| Error      | #DC2626   | Hata mesajları                  |
+| Warning    | #F59E0B   | Uyarı mesajları                 |
+
+**Tipografi:**
+- Heading font: Inter (Google Fonts), bold 700
+- Body font: Inter, regular 400
+- Sayaç rakamı: Inter, bold 700, 5rem (80px)
+- Buton etiketleri: Inter, medium 500, 1rem
+
+**Icon Library:** Lucide React
+- Arttır: `Plus` icon
+- Azalt: `Minus` icon
+- Sıfırla: `RotateCcw` icon
+
+### 6.2 Spacing & Components
+
+**Spacing Scale (px):** 4 / 8 / 16 / 24 / 32 / 48 / 64
+
+**Border Radius:**
+- Kart: 12px
+- Buton: 8px
+
+**Shadow:**
+- Kart: `0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06)`
+
+**Buton Pattern:**
+- Genişlik: min 120px, esnek
+- Yükseklik: 48px
+- Touch target: min 44x44px
+- States: default, hover (opacity 0.9), active (scale 0.98), disabled (opacity 0.5)
+
+**Kart Pattern:**
+- Beyaz surface, tek colona sahip, padding 32px, 12px border-radius, subtle shadow
+
+---
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+- İlk yükleme (Lighthouse): < 2 saniye
+- Interaktif olma süresi: < 1.5 saniye
+- Bundle size hedefi: < 50KB gzipped
+- CLS (Cumulative Layout Shift): < 0.1
+
+### 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Tüm butonlar `aria-label` ile etiketlenmiş olmalı.
+- Klavye ile tüm interactive elementlere Tab ile erişilebilir.
+- Enter ve Space tuşları butonları tetikler.
+- Ekran okuyucu uyumlu: ARIA live region ile değer değişikliği duyurulur.
+- Kontrast oranı: metin >= 4.5:1, büyük metin >= 3:1.
+- Focus state: tüm interactive elementlerde görünür focus ring (#2563EB outline, 2px offset).
+
+### 7.3 Tarayıcı Desteği
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- Responsive: 320px (mobil) → 1920px (desktop)
+- Viewport: width=device-width, initial-scale=1
+
+---
+
+## 8. Proje Yapısı
+
+```
+smoke-sayac-26042140/
+├── src/
+│   ├── components/
+│   │   ├── CounterDisplay.tsx    # Sayaç değeri gösterim bileşeni
+│   │   ├── CounterDisplay.module.css
+│   │   ├── ActionButtons.tsx     # Arttır/Azalt/Sıfırla butonları
+│   │   ├── ActionButtons.module.css
+│   │   └── ErrorBanner.tsx       # Hata mesajı banner
+│   │   └── ErrorBanner.module.css
+│   ├── hooks/
+│   │   └── useCounter.ts         # Sayaç state + localStorage hook
+│   ├── screens/
+│   │   └── AnaSayfa.tsx           # Ana uygulama ekranı
+│   ├── utils/
+│   │   └── storage.ts             # localStorage yardımcı fonksiyonları
+│   ├── types/
+│   │   └── counter.ts             # Tip tanımları
+│   ├── App.tsx
+│   ├── App.css
+│   ├── main.tsx
+│   └── index.css                  # Global stiller, CSS değişkenleri
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+---
+
+## 9. Window State
+
+```typescript
+window.app = {
+  state: 'idle' | 'loading' | 'error',
+  counter: number,          // Mevcut sayaç değeri
+  storageAvailable: boolean // localStorage erişilebilir mi
+}
+```
+
+---
+
+## 10. Ekranlar
+
+| # | Ekran Adı           | Tür          | Açıklama                                                                    |
+|---|----------------------|--------------|-----------------------------------------------------------------------------|
+| 1 | Ana Sayfa            | app          | Tek sayfa, sayaç değeri merkezda, üç aksiyon butonu altında                |
+| 2 | Hata Durumu (Error)  | error        | localStorage yazılamadığında gösterilen Türkçe hata banneri                |
+| 3 | Başlangıç Yükleeme   | loading      | İlk açılışta değer okunurken kısa süreli loading spinner/mesaj (opsiyonel) |
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.

@@ -1,0 +1,28 @@
+# smoke-sayac-26042140 — Ürün Gereksinimleri Dokümanı (PRD)
+
+## 1. Genel Bakış
+React 18 + Vite + TypeScript ile geliştirilen, basit bir sayaç uygulaması. Kullanıcı sayıyı artırabilir, azaltabilir ve sıfırlayabilir. Sayaç değeri localStorage üzerinde saklanır. Türkçe arayüzlü, responsive ve erişilebilir.
+
+## 2. Hedefler
+- Arttır (+1), Azalt (-1), Sıfırla (0) fonksiyonları.
+- localStorage ile veri kalıcılığı.
+- WCAG 2.1 AA erişilebilirlik standartları.
+- Mobil ve masaüstü uyumluluğu.
+
+## 3. Fonksiyonel Gereksinimler
+- Arttır: "Arttır" butonu, +1 artış, max 999.999.999.
+- Azalt: "Azalt" butonu, -1 azalış.
+- Sıfırla: "Sıfırla" butonu, 0'a eşitleme.
+- Hata Mesajı: "Değer kaydedilemedi" (localStorage hatası durumunda).
+
+## 4. Tasarım Gereksinimleri (Design System)
+- Aesthetic: Minimal, temiz, odaklanmış.
+- Renkler: Primary (#2563EB), Secondary (#DC2626), Background (#F8FAFC - Not: Kullanıcı koyu tema istedi), Text (#0F172A).
+- Tipografi: Inter font, sayaç rakamı 5rem (80px) bold.
+- İkonlar: Lucide React (Plus, Minus, RotateCcw).
+- Bileşenler: 12px border-radius kartlar, 8px border-radius butonlar.
+
+## 5. Ekran Listesi
+1. Ana Sayfa (Sayaç ve butonlar)
+2. Hata Durumu (localStorage hatası banner'ı)
+3. Yükleme Ekranı (Başlangıç yüklemesi)
